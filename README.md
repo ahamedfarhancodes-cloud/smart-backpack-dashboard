@@ -2,7 +2,6 @@
 
 > Simulate theft scenarios, watch them unfold on a live dashboard, and get alerted instantly.
 
-![CI](https://github.com/ahamedfarhancodes-cloud/smart-backpack-dashboard/actions/workflows/ci.yml/badge.svg)
 
 A web dashboard that demonstrates an **IoT-style backpack security and activity-monitoring system**. A built-in simulator generates all sensor readings, backpack activities and theft scenarios, so the complete system can be explored and tested in the browser.
 
