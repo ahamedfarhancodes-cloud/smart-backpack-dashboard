@@ -1,46 +1,38 @@
-# Smart Backpack Security Console
-
-Web dashboard for the **IoT-Based Smart Anti-Theft Backpack** (university MDP project).
-It shows live device status, theft alerts, event history and analytics. In this phase the
-ESP32 and sensors are **simulated in software**, and every screen says so.
-
-```
-Planned:  Sensors -> ESP32 -> Wi-Fi -> Backend/Database -> Web dashboard
-Now:      [ simulated sensors + simulated firmware ] -> Database -> Web dashboard
-```
-
-## Quick start
-
-```bash
-npm install
-npm run dev          # open the printed address, then click "Continue in offline demo mode"
-```
-
-No account or internet is needed for the offline demo mode. To use the cloud database, see
-`docs/SETUP_GUIDE.md`.
-
-| Command | Purpose |
-|---|---|
-| `npm run dev` | Development server |
-| `npm run build` / `npm run preview` | Production build / serve it locally |
-| `npm run lint` | Code quality check |
-| `npm test` | 56 automated tests |
-
-## Documentation
-
-| File | Contents |
-|---|---|
-| `docs/SETUP_GUIDE.md` | Install, Supabase setup, how to use every feature, reset the demo |
-| `docs/DEMO_SCRIPT.md` | Step-by-step faculty demonstration (what to click, show, say) |
-| `docs/PRESENTATION_PREP.md` | Pitch, problem statement, architecture, advantages, limitations, future scope, viva Q&A |
-| `docs/DEPLOYMENT_GUIDE.md` | Publish online and share with faculty |
-| `docs/PROJECT_COMPLETION_REPORT.md` | Features, technologies, architecture, test results |
-| `PROJECT_CONTEXT.md` | Technical reference, including the ESP32 integration design |
-| `DEVELOPMENT_LOG.md` | What was built, decisions, history |
-| `TODO.md` | Remaining work (hardware phase) |
-| `supabase/schema.sql` | Database tables, security rules, new-user trigger |
-
-## Security
-
-Only the Supabase **publishable** key belongs in `.env.local`. Never use a `service_role` / secret key in
-this project. Copy `.env.example` to `.env.local` and fill in the two values.
+README-ready-to-paste
+Create a user under Authentication → Users and sign in.
+See docs/SETUP_GUIDE.md for the full walkthrough.
+Scripts
+Command
+What it does
+npm run dev
+Start the development server
+npm run build
+Create the production build
+npm run preview
+Preview the production build
+npm run lint
+Check code quality
+npm test
+Run the automated tests
+Project structure
+src/
+  pages/        Overview, Live Monitoring, Analytics, Event History, Notifications, Settings, Help…
+  components/   Alarm banner, pop-up alerts, simulator panel, charts, UI parts
+  services/     simulator.js (sensors), firmware.js (detection logic), scenarios.js, data sources
+  context/      App state: authentication and the device engine
+  data/         Event types
+supabase/       Database tables and security rules
+docs/           Guides and screenshots
+​
+Security
+The browser only ever uses the Supabase publishable key. Never put a service_role / secret key in this project.
+Data is protected by PostgreSQL Row Level Security: each user can only access their own device and events. Simulated events can be deleted by their owner; real events cannot.
+.env.local is git-ignored. Use .env.example as a template.
+Roadmap
+Live database sync with Supabase Realtime
+Phone notifications (for example Telegram)
+Device selector for multiple backpacks
+Sign-up and password-reset pages
+Author
+Built by a first-year B.Tech CSE student as an academic project.
+Feedback and suggestions are welcome: please open an issue.
